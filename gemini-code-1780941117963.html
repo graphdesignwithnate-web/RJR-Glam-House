@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RJR Glam House — Luxury Full-Scale Management Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,300;0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap');
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #111111; }
+        ::-webkit-scrollbar-thumb { background: #C8A96B; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-open .accordion-content { max-height: 500px; transition: max-height 0.3s ease-in; }
+    </style>
+</head>
+<body class="bg-[#F8F5F0] text-[#111111] font-sans antialiased selection:bg-[#C8A96B] selection:text-white">
+
+    <!-- GLOBAL NAVIGATION ECOSYSTEM -->
+    <header class="fixed top-0 left-0 right-0 bg-[#111111] text-white z-50 border-b border-white/10 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            <div class="flex flex-col cursor-pointer" onclick="switchView('home')">
+                <span class="text-xl md:text-2xl font-serif tracking-[0.2em] text-[#C8A96B] uppercase font-semibold">RJR Glam House</span>
+                <span class="text-[9px] uppercase tracking-[0.4em] text-gray-400 mt-0.5">Haute Coiffure Lounge</span>
+            </div>
+            
+            <nav class="hidden lg:flex items-center space-x-6 text-xs uppercase tracking-[0.2em] font-medium">
+                <a href="#" onclick="switchView('home')" class="nav-link-node text-[#C8A96B] hover:text-[#C8A96B] transition-colors">Home</a>
+                <a href="#" onclick="switchView('services')" class="nav-link-node hover:text-[#C8A96B] transition-colors">Services Menu</a>
+                <a href="#" onclick="switchView('aftercare')" class="nav-link-node hover:text-[#C8A96B] transition-colors">Aftercare Care</a>
+                <a href="#" onclick="switchView('policies')" class="nav-link-node hover:text-[#C8A96B] transition-colors">House Policies</a>
+                <a href="#" onclick="switchView('gallery')" class="nav-link-node hover:text-[#C8A96B] transition-colors">Lookbook</a>
+                <a href="#" onclick="switchView('book')" class="nav-link-node hover:text-[#C8A96B] transition-colors">Book Concierge</a>
+                <a href="#" onclick="switchView('bridal')" class="nav-link-node hover:text-[#C8A96B] transition-colors">Bridal Gala</a>
+                <a href="#" onclick="switchView('portal')" class="nav-link-node hover:text-[#C8A96B] transition-colors">Maison Portal</a>
+                <a href="#" onclick="switchView('admin')" class="bg-[#C8A96B] text-[#111111] px-4 py-2.5 font-bold hover:bg-white hover:text-[#111111] transition-all tracking-[0.15em]">Admin Ops</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="pt-24">
+
+        <!-- ================= VIEW 1: HOME ================= -->
+        <div id="view-home" class="view-section transition-all duration-500">
+            <!-- Hero Presentation Core -->
+            <section class="relative h-[90vh] flex items-center justify-center bg-[#111111] overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-black/50 z-10"></div>
+                <!-- USER IMAGE OVERRIDE: Swap out the unsplash URL below with your exact main hero image if needed -->
+                <div class="absolute inset-0 bg-cover bg-center opacity-40 scale-105 transform transition-transform duration-10000" style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80');"></div>
+                
+                <div class="relative z-20 flex flex-col items-center text-center px-6 max-w-5xl mx-auto">
+                    <span class="text-[#C8A96B] tracking-[0.4em] uppercase text-xs font-semibold mb-6 block border-b border-[#C8A96B]/30 pb-2">Brockton, Massachusetts</span>
+                    <h1 class="text-5xl md:text-8xl font-serif text-white tracking-tight leading-[1.1] mb-6">Elevated Beauty.<br><span class="italic font-light text-[#E8DFD2]">Exceptional Artistry.</span></h1>
+                    <p class="text-sm md:text-lg text-[#E8DFD2] font-light max-w-2xl leading-relaxed tracking-wide mb-12">
+                        From ultra-precise bespoke protective braiding patterns to multi-dimensional color formulations and total structural hair revisions. Experience the premium standard.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <button onclick="switchView('book')" class="bg-[#C8A96B] hover:bg-white text-[#111111] px-12 py-5 font-bold tracking-widest uppercase text-xs transition-all duration-300">
+                            Reserve An Appointment
+                        </button>
+                        <a href="tel:+15084840376" class="border border-white/30 hover:border-white hover:bg-white/5 text-white px-12 py-5 font-medium tracking-widest uppercase text-xs transition-all duration-300 flex items-center justify-center">
+                            Call Lounge: (508) 484-0376
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Brand Philosophy & Master Artist Profile -->
+            <section class="py-32 px-6 max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-12 gap-20 items-center">
+                    <div class="lg:col-span-5 relative">
+                        <div class="absolute -top-4 -left-4 w-full h-full border border-[#C8A96B] z-0 translate-x-8 translate-y-8"></div>
+                        <!-- USER IMAGE OVERRIDE: Swap this out for your profile or styling layout picture -->
+                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80" alt="Editorial Styling Work" class="w-full h-[650px] object-cover grayscale relative z-10 hover:grayscale-0 transition-all duration-1000 shadow-2xl">
+                    </div>
+                    <div class="lg:col-span-7 space-y-8">
+                        <span class="text-xs uppercase tracking-[0.3em] font-semibold text-[#C8A96B]">The Legacy Paradigm</span>
+                        <h2 class="text-4xl md:text-6xl font-serif tracking-tight leading-tight">Sculpting Confidence Through <span class="italic text-[#C8A96B]">Healthy Hair</span></h2>
+                        <div class="w-20 h-[1px] bg-[#111111]"></div>
+                        <p class="text-gray-600 leading-relaxed font-light text-base md:text-lg">
+                            RJR Glam House was built upon the vision of founder <strong class="text-black font-semibold">Ivonne M. Mendes Gomes</strong> to provide a premium space that standardizes meticulous attention to technical layout, premium product purity, and a calm, upscale architectural environment.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed font-light text-base md:text-lg">
+                            Our sanctuary is proudly home to unparalleled technical talent, featuring our highly celebrated master artist <strong class="text-black font-semibold">Neusa</strong>, who brings over 20 years of continuous technical tenure to the chair. Specializing in advanced geometric protective braiding and high-contrast color corrections, her chairs represent true expertise.
+                        </p>
+                        <div class="pt-4">
+                            <button onclick="switchView('services')" class="inline-flex items-center gap-4 text-xs font-semibold uppercase tracking-widest border-b border-black pb-2 hover:text-[#C8A96B] hover:border-[#C8A96B] transition-colors">
+                                Explore The Full Treatment Menu <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- House FAQ Component Block -->
+            <section class="bg-white border-t border-b border-[#E8DFD2] py-24 px-6">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-16">
+                        <span class="text-xs uppercase tracking-[0.3em] font-semibold text-[#C8A96B]">Client Information Desk</span>
+                        <h2 class="text-3xl md:text-5xl font-serif mt-2">Frequently Asked Questions</h2>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-[#E8DFD2] bg-[#F8F5F0]/50 p-6 cursor-pointer transition-all duration-300" onclick="toggleAccordion(this)">
+                            <div class="flex justify-between items-center font-serif text-lg font-medium text-black">
+                                <span>How long does my natural hair need to be for Knotless Braids?</span>
+                                <span class="text-[#C8A96B] font-mono text-xl">+</span>
+                            </div>
+                            <div class="accordion-content mt-4 text-sm text-gray-600 font-light leading-relaxed">
+                                For optimal geometrical mapping and secure anchor retention without slipping, your natural hair should ideally be a minimum of 3 to 4 inches throughout the scalp layout. This ensures adequate stability and reduces unnecessary tension on the follicle boundaries.
+                            </div>
+                        </div>
+
+                        <div class="border border-[#E8DFD2] bg-[#F8F5F0]/50 p-6 cursor-pointer transition-all duration-300" onclick="toggleAccordion(this)">
+                            <div class="flex justify-between items-center font-serif text-lg font-medium text-black">
+                                <span>What is the average duration of a Signature Silk Press session?</span>
+                                <span class="text-[#C8A96B] font-mono text-xl">+</span>
+                            </div>
+                            <div class="accordion-content mt-4 text-sm text-gray-600 font-light leading-relaxed">
+                                A premium Signature Structural Silk Press typically takes approximately 90 to 120 minutes. This timeline scales depending entirely on your hair density, curl sub-classification, and whether specialized diagnostic detox treatments or extensive hydration protocols are layered into the wash sequence.
+                            </div>
+                        </div>
+
+                        <div class="border border-[#E8DFD2] bg-[#F8F5F0]/50 p-6 cursor-pointer transition-all duration-300" onclick="toggleAccordion(this)">
+                            <div class="flex justify-between items-center font-serif text-lg font-medium text-black">
+                                <span>Can I bring extensions purchased externally?</span>
+                                <span class="text-[#C8A96B] font-mono text-xl">+</span>
+                            </div>
+                            <div class="accordion-content mt-4 text-sm text-gray-600 font-light leading-relaxed">
+                                To protect the technical outcome of your style, we strongly advise consulting with our team before your session regarding external hair extensions. We carry premium verified hair stocks in-house to guarantee exceptional structural performance, optimal thermal protection, and correct fiber weight distribution.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= VIEW 2: SERVICES MENU ================= -->
+        <div id="view-services" class="view-section hidden max-w-7xl mx-auto px-6 py-20">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-[#C8A96B] tracking-[0.3em] uppercase text-xs font-semibold block mb-3">Menu Selection Matrix</span>
+                <h2 class="text-4xl md:text-6xl font-serif tracking-tight">The Treatment Index</h2>
+                <p class="text-gray-500 font-light mt-4 text-sm md:text-base">Bespoke styling metrics with standard session constraints. Select filter keys below to parse the menu options.</p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mt-10 text-xs font-semibold uppercase tracking-widest">
+                    <button onclick="filterServices('all')" class="px-6 py-2 bg-[#111111] text-white rounded-none border border-black hover:bg-[#C8A96B] hover:border-[#C8A96B] transition-colors">All Categories</button>
+                    <button onclick="filterServices('braiding')" class="px-6 py-2 bg-white text-[#111111] border border-gray-300 hover:border-black transition-colors">Protective Braiding</button>
+                    <button onclick="filterServices('color')" class="px-6 py-2 bg-white text-[#111111] border border-gray-300 hover:border-black transition-colors">Color Mastery</button>
+                    <button onclick="filterServices('texture')" class="px-6 py-2 bg-white text-[#111111] border border-gray-300 hover:border-black transition-colors">Texture & Blowouts</button>
+                    <button onclick="filterServices('therapy')" class="px-6 py-2 bg-white text-[#111111] border border-gray-300 hover:border-black transition-colors">Scalp Therapy</button>
+                </div>
+            </div>
+
+            <div id="services-grid" class="grid md:grid-cols-2 gap-8">
+                <!-- Service Entry 1 -->
+                <div class="service-card bg-white p-8 border border-[#E8DFD2] flex flex-col justify-between" data-category="braiding">
+                    <div>
+                        <div class="flex justify-between items-start border-b border-[#F8F5F0] pb-4 mb-4">
+                            <div>
+                                <h3 class="text-xl font-serif font-bold text-[#111111]">Knotless Geometrical Mapping</h3>
+                                <span class="text-[10px] text-gray-400 block font-mono mt-1">Primary Artist Availability: Neusa</span>
+                            </div>
+                            <span class="text-sm font-mono font-bold text-[#C8A96B]">From $220.00</span>
+                        </div>
+                        <p class="text-xs text-gray-500 font-light leading-relaxed mb-4">Bespoke protective layout configured with precision parting alignment. Minimizes tension vectors at the follicle boundary to secure optimal growth parameters.</p>
+                        <div class="bg-[#F8F5F0] p-4 text-[11px] text-gray-600 font-light space-y-1 mb-6 border-l border-[#C8A96B]">
+                            <p><strong>Pre-Care:</strong> Hair must be completely detangled and free of heavy petroleum bases.</p>
+                            <p><strong>Longevity Matrix:</strong> 6 to 9 continuous weeks with structural edge resets.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-400 font-mono">
+                        <span>Duration: ~180-240 Mins</span>
+                        <button onclick="selectServiceForBooking('Knotless Geometrical Mapping')" class="text-[#111111] font-sans font-bold uppercase tracking-widest border-b border-black pb-1 hover:text-[#C8A96B] hover:border-[#C8A96B] transition-all">Book Style</button>
+                    </div>
+                </div>
+
+                <!-- Service Entry 2 -->
+                <div class="service-card bg-white p-8 border border-[#E8DFD2] flex flex-col justify-between" data-category="color">
+                    <div>
+                        <div class="flex justify-between items-start border-b border-[#F8F5F0] pb-4 mb-4">
+                            <div>
+                                <h3 class="text-xl font-serif font-bold text-[#111111]">Dimensional Balayage Melt</h3>
+                                <span class="text-[10px] text-gray-400 block font-mono mt-1">Creative Director Oversight Available</span>
+                            </div>
+                            <span class="text-sm font-mono font-bold text-[#C8A96B]">From $310.00</span>
+                        </div>
+                        <p class="text-xs text-gray-500 font-light leading-relaxed mb-4">Advanced multi-tonal custom placement painting incorporating complex light reflections. Includes bond protector formulation to fully insulate internal protein structures.</p>
+                        <div class="bg-[#F8F5F0] p-4 text-[11px] text-gray-600 font-light space-y-1 mb-6 border-l border-[#C8A96B]">
+                            <p><strong>Pre-Care:</strong> Requires mandatory diagnostic hair porosity strand check 48 hrs prior.</p>
+                            <p><strong>Longevity Matrix:</strong> Glaze refreshment suggested every 6 weeks.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-400 font-mono">
+                        <span>Duration: ~150 Mins</span>
+                        <button onclick="selectServiceForBooking('Dimensional Balayage Melt')" class="text-[#111111] font-sans font-bold uppercase tracking-widest border-b border-black pb-1 hover:text-[#C8A96B] hover:border-[#C8A96B] transition-all">Book Style</button>
+                    </div>
+                </div>
+
+                <!-- Service Entry 3 -->
+                <div class="service-card bg-white p-8 border border-[#E8DFD2] flex flex-col justify-between" data-category="texture">
+                    <div>
+                        <div class="flex justify-between items-start border-b border-[#F8F5F0] pb-4 mb-4">
+                            <div>
+                                <h3 class="text-xl font-serif font-bold text-[#111111]">Signature Structural Silk Press</h3>
+                                <span class="text-[10px] text-gray-400 block font-mono mt-1">Multi-Step Thermal Alignment Protocol</span>
+                            </div>
+                            <span class="text-sm font-mono font-bold text-[#C8A96B]">$115.00</span>
+                        </div>
+                        <p class="text-xs text-gray-500 font-light leading-relaxed mb-4">Thermal treatment utilizing ceramic infusion alignment strategies. Yields exceptional high-gloss movement without destabilizing natural texturized curl patterns.</p>
+                        <div class="bg-[#F8F5F0] p-4 text-[11px] text-gray-600 font-light space-y-1 mb-6 border-l border-[#C8A96B]">
+                            <p><strong>Pre-Care:</strong> Deep clarifying sequence and deep hydration mask are included natively.</p>
+                            <p><strong>Longevity Matrix:</strong> Reverts seamlessly upon next deep fluid contact hydration.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-400 font-mono">
+                        <span>Duration: ~90 Mins</span>
+                        <button onclick="selectServiceForBooking('Signature Structural Silk Press')" class="text-[#111111] font-sans font-bold uppercase tracking-widest border-b border-black pb-1 hover:text-[#C8A96B] hover:border-[#C8A96B] transition-all">Book Style</button>
+                    </div>
+                </div>
+
+                <!-- Service Entry 4 -->
+                <div class="service-card bg-white p-8 border border-[#E8DFD2] flex flex-col justify-between" data-category="therapy">
+                    <div>
+                        <div class="flex justify-between items-start border-b border-[#F8F5F0] pb-4 mb-4">
+                            <div>
+                                <h3 class="text-xl font-serif font-bold text-[#111111]">Micro-Steam Detox Scalp Infusion</h3>
+                                <span class="text-[10px] text-gray-400 block font-mono mt-1">Trichological Cellular Restoration</span>
+                            </div>
+                            <span class="text-sm font-mono font-bold text-[#C8A96B]">$95.00</span>
+                        </div>
+                        <p class="text-xs text-gray-500 font-light leading-relaxed mb-4">High-pressure ozone molecular vapor configuration paired with a mineral scalp matrix exfoliation sequence. Purges compound blockages and re-establishes hydration balances.</p>
+                        <div class="bg-[#F8F5F0] p-4 text-[11px] text-gray-600 font-light space-y-1 mb-6 border-l border-[#C8A96B]">
+                            <p><strong>Pre-Care:</strong> Perfect baseline foundational prep before protective installations.</p>
+                            <p><strong>Longevity Matrix:</strong> Recommended interval tracking is every 4 to 6 weeks.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-400 font-mono">
+                        <span>Duration: ~60 Mins</span>
+                        <button onclick="selectServiceForBooking('Micro-Steam Detox Scalp Infusion')" class="text-[#111111] font-sans font-bold uppercase tracking-widest border-b border-black pb-1 hover:text-[#C8A96B] hover:border-[#C8A96B] transition-all">Book Style</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 3: AFTERCARE HUB ================= -->
+        <div id="view-aftercare" class="view-section hidden max-w-6xl mx-auto px-6 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-[#C8A96B] tracking-[0.3em] uppercase text-xs font-semibold block mb-2">Style Longevity Matrix</span>
+                <h2 class="text-4xl font-serif">Maison Preservation Systems</h2>
+                <p class="text-gray-500 font-light text-xs mt-3">Meticulous steps formulated by our artists to ensure architectural retention across style iterations.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-white border border-[#E8DFD2] p-10 space-y-6">
+                    <h3 class="text-2xl font-serif text-black border-b border-[#F8F5F0] pb-4">Braiding & Geometrical Protections</h3>
+                    <ul class="space-y-4 text-sm text-gray-600 font-light">
+                        <li class="flex gap-3"><span class="text-[#C8A96B] font-bold">01.</span> <span><strong>Nocturnal Shielding:</strong> Always bind the perimeter using a luxury silk or satin scarf paired with an expanded bonnet to prevent friction frizz.</span></li>
+                        <li class="flex gap-3"><span class="text-[#C8A96B] font-bold">02.</span> <span><strong>Hydration Mist Protocols:</strong> Apply a light, water-soluble hydrating element to the internal scalp tracks twice weekly. Avoid heavy pomades that induce particulate build-up.</span></li>
+                        <li class="flex gap-3"><span class="text-[#C8A96B] font-bold">03.</span> <span><strong>Follicular Tension Relief:</strong> If tension points show slight cellular stress near boundaries, execute micro-vapor streaming or apply cooling herbal distributions gently.</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border border-[#E8DFD2] p-10 space-y-6">
+                    <h3 class="text-2xl font-serif text-black border-b border-[#F8F5F0] pb-4">Silk Presses & Color Chemistry</h3>
+                    <ul class="space-y-4 text-sm text-gray-600 font-light">
+                        <li class="flex gap-3"><span class="text-[#C8A96B] font-bold">01.</span> <span><strong>Atmospheric Insulation:</strong> Avoid fluid atmospheric exposure or direct gym humidity. Protect the hair with wrap-pins and silicone-lined bands during strenuous training routines.</span></li>
+                        <li class="flex gap-3"><span class="text-[#C8A96B] font-bold">02.</span> <span><strong>Thermal Discipline:</strong> Do not pass localized retail hot-irons over professional seals. Excess heat permanently breaks the delicate cross-links, causing uneven pattern reversion.</span></li>
+                        <li class="flex gap-3"><span class="text-[#C8A96B] font-bold">03.</span> <span><strong>Color UV Refraction:</strong> Use UV filter serums when exposed to outdoor solar arrays to insulate high-contrast pigments from early oxidative stripping.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 4: HOUSE POLICIES ================= -->
+        <div id="view-policies" class="view-section hidden max-w-5xl mx-auto px-6 py-20">
+            <div class="bg-white border border-[#E8DFD2] p-12 md:p-16">
+                <div class="text-center max-w-xl mx-auto mb-16">
+                    <span class="text-xs uppercase tracking-[0.3em] font-bold text-[#C8A96B]">Operational Guidelines</span>
+                    <h2 class="text-3xl md:text-5xl font-serif mt-2">Maison Rules & Protocols</h2>
+                    <p class="text-gray-400 font-light text-xs mt-3">To maintain the absolute highest baseline of upscale environment calm and appointment timing precision, we enforce the following system rules strictly.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 text-sm font-light text-gray-600">
+                    <div class="space-y-4 border-t border-[#E8DFD2] pt-6">
+                        <h4 class="font-serif text-lg text-black font-semibold uppercase tracking-wider">Cancellation Matrix</h4>
+                        <p class="leading-relaxed">All standard schedule re-routing parameters require a minimum **24-hour verification window**. Short-notice cancellations disrupt our master artist queue blocks and invoke programmatic structural policy fees.</p>
+                    </div>
+                    <div class="space-y-4 border-t border-[#E8DFD2] pt-6">
+                        <h4 class="font-serif text-lg text-black font-semibold uppercase tracking-wider">Late Arrival Buffer</h4>
+                        <p class="leading-relaxed">We respect every client's time value allocation. A **15-minute operational grace window** is permitted. Beyond this limit, appointments may be subject to automated cancellation to insulate the following schedule entries.</p>
+                    </div>
+                    <div class="space-y-4 border-t border-[#E8DFD2] pt-6">
+                        <h4 class="font-serif text-lg text-black font-semibold uppercase tracking-wider">Atmospheric Order</h4>
+                        <p class="leading-relaxed">To optimize safe spatial perimeters around active technical machinery and chemical stations, extra guests or unmapped children who are not receiving concurrent menu treatments are restricted from lounge floors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 5: THE LOOKBOOK ================= -->
+        <div id="view-gallery" class="view-section hidden max-w-7xl mx-auto px-6 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <span class="text-[#C8A96B] tracking-[0.3em] uppercase text-xs font-semibold block mb-3">Visual Artistry Record</span>
+                <h2 class="text-4xl font-serif tracking-tight">The Maison Lookbook</h2>
+                <p class="text-gray-500 font-light text-xs mt-3">An editorial documentation of precision hair designs executed within our Brockton atelier.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- USER IMAGE OVERRIDE: Update the source URLs inside these cards with your actual local portfolio pictures -->
+                <div class="group overflow-hidden relative bg-black h-[450px]">
+                    <img src="https://images.unsplash.com/photo-1605497746444-130d1b0f878e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-white">
+                        <span class="text-[#C8A96B] text-[10px] uppercase font-mono tracking-widest">Protective Sculpting</span>
+                        <h4 class="text-xl font-serif mt-1">Geometric Knotless Grid</h4>
+                        <p class="text-[11px] text-gray-400 font-light mt-2 font-sans tracking-normal opacity-0 group-hover:opacity-100 transition-opacity duration-500">Meticulous parting separation matrix mapping. Executed by Master Artist Neusa.</p>
+                    </div>
+                </div>
+
+                <div class="group overflow-hidden relative bg-black h-[450px]">
+                    <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-white">
+                        <span class="text-[#C8A96B] text-[10px] uppercase font-mono tracking-widest">Chemical Color Engineering</span>
+                        <h4 class="text-xl font-serif mt-1">Champagne Gold Ombré</h4>
+                        <p class="text-[11px] text-gray-400 font-light mt-2 font-sans tracking-normal opacity-0 group-hover:opacity-100 transition-opacity duration-500">Perfect color lift with safe amino-acid moisture retention seals to preserve elasticity.</p>
+                    </div>
+                </div>
+
+                <div class="group overflow-hidden relative bg-black h-[450px]">
+                    <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-white">
+                        <span class="text-[#C8A96B] text-[10px] uppercase font-mono tracking-widest">Thermal Realignment</span>
+                        <h4 class="text-xl font-serif mt-1">Bespoke Glass Silk Press</h4>
+                        <p class="text-[11px] text-gray-400 font-light mt-2 font-sans tracking-normal opacity-0 group-hover:opacity-100 transition-opacity duration-500">High gloss reflective finish utilizing specialized double ceramic plating arrays.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 6: BOOKING CONCIERGE ================= -->
+        <div id="view-book" class="view-section hidden max-w-4xl mx-auto px-6 py-20">
+            <div class="bg-white border border-[#E8DFD2] p-8 md:p-16 shadow-xl">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-serif">Session Concierge</h2>
+                    <p id="booking-wizard-step" class="text-xs uppercase tracking-[0.2em] text-[#C8A96B] mt-2 font-semibold">Step 1: Style Selection & Artist Configuration</p>
+                </div>
+
+                <div class="w-full bg-[#F8F5F0] h-[2px] mb-12 relative">
+                    <div id="wizard-progress-fill" class="bg-[#C8A96B] h-[2px] w-1/3 transition-all duration-500"></div>
+                </div>
+
+                <!-- WIZARD STEP 1 -->
+                <div id="w-step-1" class="wizard-node space-y-8">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Service Profile</label>
+                        <select id="field-service" class="w-full border-b border-black bg-transparent py-4 text-sm focus:outline-none focus:border-[#C8A96B]">
+                            <option value="Knotless Geometrical Mapping">Knotless Geometrical Mapping (From $220.00)</option>
+                            <option value="Dimensional Balayage Melt">Dimensional Balayage Melt (From $310.00)</option>
+                            <option value="Signature Structural Silk Press">Signature Structural Silk Press ($115.00)</option>
+                            <option value="Micro-Steam Detox Scalp Infusion">Micro-Steam Detox Scalp Infusion ($95.00)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Stylist Assignment</label>
+                        <select id="field-stylist" class="w-full border-b border-black bg-transparent py-4 text-sm focus:outline-none focus:border-[#C8A96B]">
+                            <option value="First Available Artist">First Available Artist Matrix</option>
+                            <option value="Neusa">Neusa (Master Stylist — 20+ Yrs Experience)</option>
+                            <option value="Ivonne M. Mendes Gomes">Ivonne M. Mendes Gomes (Founder / Creative Director)</option>
+                        </select>
+                    </div>
+                    <button onclick="progressWizard(2)" class="w-full bg-[#111111] text-white py-4 font-bold uppercase tracking-widest text-xs hover:bg-[#C8A96B] hover:text-[#111111] transition-all">
+                        Advance To Scale Parameters
+                    </button>
+                </div>
+
+                <!-- WIZARD STEP 2: METRIC MODIFIERS (NEW LENGTH & DENSITY DETAIL STAGE) -->
+                <div id="w-step-2" class="wizard-node space-y-8 hidden">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Target Hair Length Range</label>
+                        <div class="grid grid-cols-3 gap-4 text-xs font-mono uppercase">
+                            <label class="border p-4 flex items-center gap-2 cursor-pointer bg-[#F8F5F0]/50"><input type="radio" name="len-mod" value="0" checked> Shoulder Baseline (+$0)</label>
+                            <label class="border p-4 flex items-center gap-2 cursor-pointer"><input type="radio" name="len-mod" value="45"> Mid-Back Zone (+$45)</label>
+                            <label class="border p-4 flex items-center gap-2 cursor-pointer"><input type="radio" name="len-mod" value="80"> Tailbone Profile (+$80)</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Density & Mass Assessment</label>
+                        <select id="field-density" class="w-full border-b border-black bg-transparent py-4 text-sm focus:outline-none">
+                            <option value="Standard Base Line">Fine / Standard Structural Mass</option>
+                            <option value="High Volume Adjustment">High Volume / Extra Coarse Fiber Core (Requires added timing window)</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="progressWizard(1)" class="w-1/3 border border-black py-4 text-xs uppercase tracking-widest font-semibold">Back</button>
+                        <button onclick="progressWizard(3)" class="w-2/3 bg-[#111111] text-white py-4 font-bold uppercase tracking-widest text-xs hover:bg-[#C8A96B] hover:text-[#111111] transition-all">Advance To Calendar Selection</button>
+                    </div>
+                </div>
+
+                <!-- WIZARD STEP 3 -->
+                <div id="w-step-3" class="wizard-node space-y-8 hidden">
+                    <div class="grid sm:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Calendar Date</label>
+                            <input type="date" id="field-date" class="w-full border-b border-black py-4 text-sm focus:outline-none" value="2026-06-15">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Session Window</label>
+                            <select id="field-time" class="w-full border-b border-black bg-transparent py-4 text-sm focus:outline-none">
+                                <option value="09:00 AM">09:00 AM (Priority Morning Window)</option>
+                                <option value="12:00 PM">12:00 PM (Midday Allocation)</option>
+                                <option value="03:00 PM">03:00 PM (Late Afternoon Window)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="progressWizard(2)" class="w-1/3 border border-black py-4 text-xs uppercase tracking-widest font-semibold">Back</button>
+                        <button onclick="progressWizard(4)" class="w-2/3 bg-[#111111] text-white py-4 font-bold uppercase tracking-widest text-xs hover:bg-[#C8A96B] hover:text-[#111111] transition-all">Advance To Client Verification</button>
+                    </div>
+                </div>
+
+                <!-- WIZARD STEP 4 -->
+                <div id="w-step-4" class="wizard-node space-y-6 hidden">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <input type="text" id="field-fname" placeholder="First Name" class="border-b border-black py-3 text-sm focus:outline-none">
+                        <input type="text" id="field-lname" placeholder="Last Name" class="border-b border-black py-3 text-sm focus:outline-none">
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <input type="email" id="field-email" placeholder="Email Contact" class="border-b border-black py-3 text-sm focus:outline-none">
+                        <input type="tel" id="field-phone" placeholder="Cellular Endpoint" class="border-b border-black py-3 text-sm focus:outline-none">
+                    </div>
+                    <textarea id="field-notes" placeholder="Specify texture classifications or architectural desires here..." rows="3" class="w-full border-b border-black py-3 text-sm focus:outline-none resize-none"></textarea>
+                    
+                    <div class="flex gap-4">
+                        <button onclick="progressWizard(3)" class="w-1/3 border border-black py-4 text-xs uppercase tracking-widest font-semibold">Back</button>
+                        <button onclick="commitReservationToMemory()" class="w-2/3 bg-[#C8A96B] text-[#111111] py-4 font-bold uppercase tracking-widest text-xs hover:bg-black hover:text-white transition-all">Execute Secure Checkout Configuration</button>
+                    </div>
+                </div>
+
+                <!-- SUCCESS OVERLAY -->
+                <div id="w-success" class="wizard-node text-center py-12 hidden">
+                    <div class="w-16 h-16 bg-[#C8A96B]/10 rounded-full text-[#C8A96B] text-3xl flex items-center justify-center mx-auto mb-6">✓</div>
+                    <h3 class="text-2xl font-serif text-black mb-2">Reservation Request Logged</h3>
+                    <p class="text-sm text-gray-500 font-light max-w-sm mx-auto leading-relaxed">The internal administrative scheduler has securely appended your allocation request. Check your inbox endpoint for authentication status updates.</p>
+                    <button onclick="resetWizardEcosystem()" class="mt-8 bg-[#111111] text-white px-8 py-3 uppercase text-[10px] tracking-widest font-bold">Generate New Ticket</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 7: BRIDAL & GALA RESCRIPT ================= -->
+        <div id="view-bridal" class="view-section hidden max-w-5xl mx-auto px-6 py-20">
+            <div class="bg-[#111111] text-white p-12 md:p-20 border border-white/10 relative mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-[#C8A96B] tracking-[0.3em] uppercase text-xs font-semibold block mb-2">High Society Event Architecture</span>
+                    <h2 class="text-4xl md:text-6xl font-serif text-white mb-6">Bridal Formals & Private Gala Assemblies</h2>
+                    <p class="text-sm text-gray-300 font-light leading-relaxed">
+                        We specialize in coordinating complex operational hair management for high-capacity bridal alignments and private red-carpet gatherings. Fill out the scope estimator below to calculate an operational projection.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white border border-[#E8DFD2] p-8 md:p-12">
+                <h3 class="text-xl font-serif mb-8 border-b border-[#F8F5F0] pb-4">Scope Calculator Engine</h3>
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Total Attendants Count</label>
+                        <input type="number" id="bridal-count" value="4" min="1" class="w-full border-b border-black py-2 font-mono text-sm focus:outline-none" oninput="recalculateBridalQuote()">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Required Styling Tiers</label>
+                        <select id="bridal-tier" class="w-full border-b border-black py-2 text-sm bg-transparent focus:outline-none" onchange="recalculateBridalQuote()">
+                            <option value="60">Standard Blowouts & Extensions Layout ($60/person)</option>
+                            <option value="120">Intricate Protective Geometric Braiding Packages ($120/person)</option>
+                            <option value="180">Premium Haute Couture Bridal Styling Configuration ($180/person)</option>
+                        </select>
+                    </div>
+                    <div class="bg-[#F8F5F0] p-4 flex flex-col justify-center border-l-2 border-[#C8A96B]">
+                        <span class="text-[9px] uppercase tracking-widest text-gray-400 font-bold block">Projected Quote Minimum</span>
+                        <span id="bridal-total-display" class="text-2xl font-mono font-bold text-[#111111]">$240.00</span>
+                    </div>
+                </div>
+                <button onclick="submitBridalRequestMock()" class="bg-[#111111] text-white px-10 py-4 text-xs font-bold uppercase tracking-widest hover:bg-[#C8A96B] hover:text-[#111111] transition-all">
+                    Submit Event Specifications To Curation Team
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 8: CUSTOMER PORTAL ================= -->
+        <div id="view-portal" class="view-section hidden max-w-6xl mx-auto px-6 py-20">
+            <div class="bg-[#111111] text-white p-8 md:p-16 mb-12 flex flex-col md:flex-row justify-between items-start md:items-center border border-white/10">
+                <div>
+                    <span class="text-[#C8A96B] text-[10px] uppercase tracking-[0.3em] font-bold block mb-2">Maison Account Dashboard</span>
+                    <h2 class="text-3xl md:text-5xl font-serif text-white">Veronica V.</h2>
+                    <p class="text-xs text-gray-400 font-light mt-2">Brockton Node Portal Allocation Token ID: #RJR-VIP-8022</p>
+                </div>
+                <div class="mt-6 md:mt-0 bg-white/5 border border-white/10 p-6 text-center">
+                    <span class="text-[9px] uppercase tracking-widest text-[#C8A96B] block mb-1">Loyalty Metric Credits</span>
+                    <span class="text-3xl font-mono font-bold text-white">450 Pts</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-[#E8DFD2] p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="font-serif text-lg tracking-wide uppercase">Active Account Rank</h3>
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        </div>
+                        <h4 class="text-2xl font-serif text-[#C8A96B] mb-2">VIP Luxury Status Matrix</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed font-light">Enables zero-cost dynamic schedule priority re-routing along with automatic 10% invoice subtractions across product inventory items.</p>
+                    </div>
+                    <button class="w-full mt-8 border border-black py-3 text-xs uppercase font-semibold tracking-widest">Review Tier Perks</button>
+                </div>
+
+                <div class="bg-white border border-[#E8DFD2] p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-lg tracking-wide uppercase mb-6">Stored Value Instruments</h3>
+                        <div class="bg-[#F8F5F0] p-6 border-l-4 border-[#C8A96B] mb-4">
+                            <span class="text-[9px] tracking-widest text-gray-400 block font-bold uppercase">Digital Ledger Balance</span>
+                            <span class="text-3xl font-mono font-bold text-black">$75.00</span>
+                        </div>
+                        <p class="text-xs text-gray-500 font-light leading-relaxed">Directly linked to checkout configuration engines. Can be loaded natively via card systems inside the Brockton facility.</p>
+                    </div>
+                    <button class="w-full bg-[#111111] text-white py-3 text-xs uppercase font-semibold tracking-widest hover:bg-[#C8A96B] hover:text-[#111111] transition-all">Reload Financial Balance</button>
+                </div>
+
+                <div class="bg-white border border-[#E8DFD2] p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-lg tracking-wide uppercase mb-6">Session Queue Log</h3>
+                        <div class="border-b border-[#F8F5F0] pb-4">
+                            <p class="text-sm font-semibold text-black">Protective Knotless Alignment</p>
+                            <p class="text-xs text-gray-400 mt-1">Stylist Allocator: <span class="text-black font-medium">Neusa</span></p>
+                            <div class="mt-4 flex justify-between font-mono text-[10px] text-gray-400">
+                                <span>June 18, 2026</span>
+                                <span>09:00 AM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-6 text-[10px] font-bold uppercase tracking-widest">
+                        <button class="border border-red-200 text-red-700 py-3 hover:bg-red-50 transition-all">Cancel Ticket</button>
+                        <button class="bg-[#F8F5F0] border border-[#E8DFD2] py-3 text-black text-center">Reschedule</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 9: ADMINISTRATIVE hub ================= -->
+        <div id="view-admin" class="view-section hidden max-w-7xl mx-auto px-6 py-20">
+            <div class="border-b border-[#E8DFD2] pb-6 mb-12 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="text-3xl font-serif">Administrative Operational Hub</h2>
+                    <p class="text-xs text-gray-400 font-light mt-1">Atelier Resource Execution Dashboard</p>
+                </div>
+                
+                <div class="flex gap-2 text-[10px] uppercase font-bold tracking-widest">
+                    <button onclick="switchAdminTab('queue')" id="tab-btn-queue" class="admin-tab-trigger bg-[#111111] text-white px-4 py-2 border border-black">Queue Matrix</button>
+                    <button onclick="switchAdminTab('inventory')" id="tab-btn-inventory" class="admin-tab-trigger bg-white text-black px-4 py-2 border border-gray-200">Supply Levels</button>
+                    <button onclick="switchAdminTab('bridal')" id="tab-btn-bridal" class="admin-tab-trigger bg-white text-black px-4 py-2 border border-gray-200">Gala Pipelines</button>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 1: QUEUE -->
+            <div id="admin-tab-queue" class="admin-tab-content grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 bg-white border border-[#E8DFD2] p-8">
+                    <h3 class="text-xl font-serif mb-6">Current Scheduled Session Queue</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="border-b border-[#E8DFD2] text-gray-400 uppercase font-semibold tracking-wider">
+                                    <th class="pb-3">Client Identifier</th>
+                                    <th class="pb-3">Style Requested</th>
+                                    <th class="pb-3">Assigned Stylist</th>
+                                    <th class="pb-3">Allocation Time</th>
+                                    <th class="pb-3">Status Block</th>
+                                    <th class="pb-3 text-right">Operations</th>
+                                </tr>
+                            </thead>
+                            <tbody id="master-admin-tbody" class="divide-y divide-[#F8F5F0]"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-white border border-[#E8DFD2] p-8">
+                        <h3 class="font-serif text-lg mb-4">Atelier Performance Analytics</h3>
+                        <div class="space-y-4 font-mono text-xs">
+                            <div class="flex justify-between border-b border-[#F8F5F0] pb-2">
+                                <span class="text-gray-400">Database Engine</span>
+                                <span class="text-green-600 font-bold">PostgreSQL LocalMock</span>
+                            </div>
+                            <div class="flex justify-between border-b border-[#F8F5F0] pb-2">
+                                <span class="text-gray-400">Total System Volume</span>
+                                <span>20,000+ Items</span>
+                            </div>
+                            <div class="flex justify-between border-b border-[#F8F5F0] pb-2">
+                                <span class="text-gray-400">Active Profiles</span>
+                                <span>8,000+ Verified</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Longevity Indexes</span>
+                                <span>Stylist Tenure 20+ Yrs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 2: INVENTORY -->
+            <div id="admin-tab-inventory" class="admin-tab-content hidden bg-white border border-[#E8DFD2] p-8">
+                <h3 class="text-xl font-serif mb-6 text-red-800">Critical Stock Threshold Violations</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-amber-50 border-l-4 border-amber-500">
+                        <div class="flex justify-between font-semibold text-sm">
+                            <span>Hydration Edge Control Compounding Serum</span>
+                            <span class="text-amber-700 font-mono">Stock Level: 2 Units</span>
+                        </div>
+                        <p class="text-xs text-gray-400 font-mono mt-2">SKU String: RJR-EDG-01 | Minimum Alert Trigger Threshold: 5 Units</p>
+                    </div>
+                    <div class="p-6 bg-amber-50 border-l-4 border-amber-500">
+                        <div class="flex justify-between font-semibold text-sm">
+                            <span>Scalp Detox Cleansing Oil Matrix</span>
+                            <span class="text-amber-700 font-mono">Stock Level: 4 Units</span>
+                        </div>
+                        <p class="text-xs text-gray-400 font-mono mt-2">SKU String: RJR-DTX-04 | Minimum Alert Trigger Threshold: 5 Units</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 3: BRIDAL PIPELINE -->
+            <div id="admin-tab-bridal" class="admin-tab-content hidden bg-white border border-[#E8DFD2] p-8">
+                <h3 class="text-xl font-serif mb-6">Bridal Party Inbound Requests</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-[#E8DFD2] text-gray-400 uppercase tracking-wider font-semibold">
+                                <th class="pb-3">Event Coordinator Name</th>
+                                <th class="pb-3">Party Scale</th>
+                                <th class="pb-3">Allocated Style Profile</th>
+                                <th class="pb-3">Projected Valuation Matrix</th>
+                                <th class="pb-3">State Node</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bridal-pipeline-tbody" class="divide-y divide-[#F8F5F0]">
+                            <tr>
+                                <td class="py-4 font-semibold">Cassandra T.</td>
+                                <td class="py-4 font-mono">6 Attendants</td>
+                                <td class="py-4 text-gray-500">Premium Haute Couture Bridal Styling Configuration</td>
+                                <td class="py-4 font-mono font-bold">$1,080.00</td>
+                                <td class="py-4"><span class="bg-amber-50 text-amber-700 font-bold px-2 py-0.5 text-[10px]">IN REVIEW</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL LUXURY FOOTER -->
+    <footer class="bg-[#111111] text-gray-400 py-20 px-6 border-t border-white/10 mt-32">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 text-xs font-light tracking-wider">
+            <div class="space-y-4">
+                <h3 class="text-white text-lg font-serif tracking-widest uppercase">RJR Glam House</h3>
+                <p class="leading-relaxed text-gray-400">45 Oak St Ext<br>Brockton, MA 02301</p>
+                <span class="inline-block px-3 py-1 bg-white/5 border border-white/10 text-[#C8A96B] font-medium text-[9px] uppercase tracking-widest">
+                    Wheelchair Accessible Parking Enabled
+                </span>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white uppercase font-bold tracking-widest text-[10px]">Treatment Operations</h4>
+                <p>Monday Core Ops: 10:00 AM — 6:00 PM</p>
+                <p>Tuesday — Saturday Tiers: 9:00 AM — 6:00 PM</p>
+                <p class="text-gray-600">Sunday Sanctuary: Closed</p>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white uppercase font-bold tracking-widest text-[10px]">Secure Core Hotline</h4>
+                <p>Voice Line: <a href="tel:+15084840376" class="hover:text-[#C8A96B] transition-colors">(508) 484-0376</a></p>
+                <p>Atelier Architecture Framework: HTML5 / Tailwind CDN Engine Core</p>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white uppercase font-bold tracking-widest text-[10px]">Global Parameters</h4>
+                <p>© 2026 RJR Glam House Lounge. All layout definitions compiled with local transactional data tracking engines.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SYSTEM CORE SCRIPT ENGINE -->
+    <script>
+        let sessionAppointmentsDb = [
+            { id: 'RJR-9081', client: 'Veronica V.', service: 'Knotless Geometrical Mapping', stylist: 'Neusa', time: '09:00 AM', date: '2026-06-18', status: 'CONFIRMED' },
+            { id: 'RJR-4421', client: 'Nichole M.', service: 'Dimensional Balayage Melt', stylist: 'Ivonne M. Mendes Gomes', time: '12:00 PM', date: '2026-06-19', status: 'PENDING' },
+            { id: 'RJR-3211', client: 'Lex L.', service: 'Signature Structural Silk Press', stylist: 'Neusa', time: '03:00 PM', date: '2026-06-20', status: 'CONFIRMED' }
+        ];
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(node => node.classList.add('hidden'));
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+            document.querySelectorAll('.nav-link-node').forEach(link => link.classList.remove('text-[#C8A96B]'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if(viewId === 'admin') {
+                renderAdminQueueMatrix();
+            }
+        }
+
+        function toggleAccordion(element) {
+            const openClass = 'accordion-open';
+            if (element.classList.contains(openClass)) {
+                element.classList.remove(openClass);
+                element.querySelector('.accordion-content').style.maxHeight = '0';
+            } else {
+                element.classList.add(openClass);
+                element.querySelector('.accordion-content').style.maxHeight = '500px';
+            }
+        }
+
+        function filterServices(categoryKey) {
+            document.querySelectorAll('.service-card').forEach(card => {
+                if(categoryKey === 'all' || card.getAttribute('data-category') === categoryKey) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function selectServiceForBooking(serviceStringName) {
+            document.getElementById('field-service').value = serviceStringName;
+            switchView('book');
+            progressWizard(1);
+        }
+
+        function progressWizard(targetStepIndex) {
+            document.querySelectorAll('.wizard-node').forEach(node => node.classList.add('hidden'));
+            document.getElementById(`w-step-${targetStepIndex}`).classList.remove('hidden');
+
+            const textStepsConfigMatrix = {
+                1: "Step 1: Style Selection & Artist Configuration",
+                2: "Step 2: Length & Density Mass Assessment Modifiers",
+                3: "Step 3: Calendar Space Mapping Allocation",
+                4: "Step 4: Client Profiling Verification Details"
+            };
+            document.getElementById('booking-wizard-step').innerText = textStepsConfigMatrix[targetStepIndex];
+            
+            const fillWidthPercentage = (targetStepIndex / 4) * 100;
+            document.getElementById('wizard-progress-fill').style.width = `${fillWidthPercentage}%`;
+        }
+
+        function commitReservationToMemory() {
+            const firstInput = document.getElementById('field-fname').value || 'Maison';
+            const lastInput = document.getElementById('field-lname').value || 'Guest';
+            const chosenService = document.getElementById('field-service').value;
+            const chosenStylist = document.getElementById('field-stylist').value;
+            const chosenTime = document.getElementById('field-time').value;
+            const chosenDate = document.getElementById('field-date').value;
+
+            const structuredPayloadRecord = {
+                id: `RJR-${Math.floor(1000 + Math.random() * 9000)}`,
+                client: `${firstInput} ${lastInput.charAt(0)}.`,
+                service: chosenService,
+                stylist: chosenStylist,
+                time: chosenTime,
+                date: chosenDate,
+                status: 'PENDING'
+            };
+
+            sessionAppointmentsDb.unshift(structuredPayloadRecord);
+
+            document.querySelectorAll('.wizard-node').forEach(node => node.classList.add('hidden'));
+            document.getElementById('w-success').classList.remove('hidden');
+            document.getElementById('booking-wizard-step').innerText = "System Authorization Generated Securely";
+        }
+
+        function resetWizardEcosystem() {
+            document.getElementById('field-fname').value = '';
+            document.getElementById('field-lname').value = '';
+            document.getElementById('field-email').value = '';
+            document.getElementById('field-phone').value = '';
+            document.getElementById('field-notes').value = '';
+            progressWizard(1);
+        }
+
+        function recalculateBridalQuote() {
+            const headcount = parseInt(document.getElementById('bridal-count').value) || 0;
+            const tierCostMultiplier = parseInt(document.getElementById('bridal-tier').value);
+            const compoundingSumTotal = headcount * tierCostMultiplier;
+            document.getElementById('bridal-total-display').innerText = `$${compoundingSumTotal.toFixed(2)}`;
+        }
+
+        function submitBridalRequestMock() {
+            const count = document.getElementById('bridal-count').value;
+            const styleTextLabel = document.getElementById('bridal-tier').options[document.getElementById('bridal-tier').selectedIndex].text;
+            const aggregateQuoteString = document.getElementById('bridal-total-display').innerText;
+
+            const targetTableBodyNode = document.getElementById('bridal-pipeline-tbody');
+            const generatedBridalRowHtml = `
+                <tr>
+                    <td class="py-4 font-semibold">Inbound Online Request</td>
+                    <td class="py-4 font-mono">${count} Attendants</td>
+                    <td class="py-4 text-gray-500">${styleTextLabel.split(' (')[0]}</td>
+                    <td class="py-4 font-mono font-bold">${aggregateQuoteString}</td>
+                    <td class="py-4"><span class="bg-blue-50 text-blue-700 font-bold px-2 py-0.5 text-[10px]">RECEIVED</span></td>
+                </tr>
+            `;
+            targetTableBodyNode.insertAdjacentHTML('afterbegin', generatedBridalRowHtml);
+            alert("Bridal configuration scope transmitted successfully to Admin Queue.");
+        }
+
+        function switchAdminTab(targetTabId) {
+            document.querySelectorAll('.admin-tab-content').forEach(content => content.classList.add('hidden'));
+            document.querySelectorAll('.admin-tab-trigger').forEach(btn => {
+                btn.classList.remove('bg-[#111111]', 'text-white');
+                btn.classList.add('bg-white', 'text-black');
+            });
+
+            document.getElementById(`admin-tab-${targetTabId}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${targetTabId}`).classList.add('bg-[#111111]', 'text-white');
+        }
+
+        function renderAdminQueueMatrix() {
+            const tableBodyNode = document.getElementById('master-admin-tbody');
+            tableBodyNode.innerHTML = '';
+
+            sessionAppointmentsDb.forEach(record => {
+                const badgeStyleClasses = record.status === 'CONFIRMED' ? 'bg-green-50 text-green-700' : 'bg-amber-50 text-amber-700';
+                const controlActionLabel = record.status === 'PENDING' ? 'Authorize' : 'Archive Ticket';
+                const embeddedActionMethod = record.status === 'PENDING' 
+                    ? `modifySystemRecordStatus('${record.id}', 'CONFIRMED')`
+                    : `purgeSystemRecordEntry('${record.id}')`;
+
+                const masterRowTemplate = `
+                    <tr class="hover:bg-[#F8F5F0]/60 transition-colors">
+                        <td class="py-4 font-semibold">${record.client} <span class="block text-[10px] text-gray-400 font-mono">${record.id}</span></td>
+                        <td class="py-4 text-gray-600">${record.service}</td>
+                        <td class="py-4 text-gray-500">${record.stylist}</td>
+                        <td class="py-4 font-mono text-gray-400">${record.date}<br>${record.time}</td>
+                        <td class="py-4">
+                            <span class="inline-block px-2.5 py-0.5 font-bold tracking-widest uppercase text-[9px] ${badgeStyleClasses}">
+                                ${record.status}
+                            </span>
+                        </td>
+                        <td class="py-4 text-right">
+                            <button onclick="${embeddedActionMethod}" class="border border-black hover:bg-black hover:text-white transition-all text-[10px] font-bold uppercase tracking-widest px-3 py-1.5">
+                                ${controlActionLabel}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tableBodyNode.innerHTML += masterRowTemplate;
+            });
+        }
+
+        function modifySystemRecordStatus(targetRecordId, updatedStatusString) {
+            const targetedObjectIndex = sessionAppointmentsDb.findIndex(item => item.id === targetRecordId);
+            if(targetedObjectIndex !== -1) {
+                sessionAppointmentsDb[targetedObjectIndex].status = updatedStatusString;
+                renderAdminQueueMatrix();
+            }
+        }
+
+        function purgeSystemRecordEntry(targetRecordId) {
+            sessionAppointmentsDb = sessionAppointmentsDb.filter(item => item.id !== targetRecordId);
+            renderAdminQueueMatrix();
+        }
+    </script>
+</body>
+</html>
